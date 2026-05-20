@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas Digital Kreatif</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* PENGATURAN DESAIN (CSS) */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: #ff9a9e;
+            color: white;
+            width: 100%;
+            text-align: center;
+            padding: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .sapaan-btn {
+            background-color: #fecfef;
+            color: #d81b60;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .sapaan-btn:hover {
+            transform: scale(1.1);
+            background-color: #ffffff;
+        }
+
+        main {
+            width: 90%;
+            max-width: 800px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* Desain Kartu Menu Belajar */
+        .kartu {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-top: 8px solid #ff9a9e;
+        }
+
+        /* Efek saat mouse diarahkan ke kartu (Interaktif) */
+        .kartu:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-top-color: #a18cd1;
+        }
+
+        .kartu h3 {
+            font-size: 1.5em;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .kartu p {
+            color: #666;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .ikon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            color: #555;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ Kelas Digital Ibu Guru ✨</h1>
+        <p style="font-size: 1.2em;">Mari belajar sambil bermain!</p>
+        <button class="sapaan-btn" onclick="sapaSiswa()">Mulai Petualangan!</button>
+    </header>
+
+    <main>
+        <h2 style="color: #444;">Pilih Ruang Belajarmu Hari Ini:</h2>
+        
+        <div class="grid-menu">
+            <div class="kartu" onclick="window.location.href='membaca.html'">
+                <div class="ikon">📖</div>
+                <h3>Ruang Membaca</h3>
+                <p>Kumpulan cerita pendek dan dongeng menarik.</p>
+            </div>
+
+            <div class="kartu" onclick="window.location.href='berhitung.html'">
+                <div class="ikon">🧮</div>
+                <h3>Ruang Berhitung</h3>
+                <p>Bermain angka dan berhitung jadi sangat mudah!</p>
+            </div>
+
+            <div class="kartu" onclick="window.location.href='kreativitas.html'">
+                <div class="ikon">🎨</div>
+                <h3>Ruang Kreativitas</h3>
+                <p>Menggambar, mewarnai, dan berkreasi bebas.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Platform Pembelajaran Digital</p>
+    </footer>
+
+    <script>
+        // Fungsi untuk menyapa siswa dengan menanyakan nama
+        function sapaSiswa() {
+            let nama = prompt("Halo! Siapa namamu yang hebat?");
+            if (nama) {
+                alert("Selamat datang, " + nama + "! Selamat bersenang-senang di Kelas Digital!");
+            } else {
+                alert("Selamat datang, murid hebat! Ayo mulai belajar!");
+            }
+        }
+
+        // Fungsi saat kartu diklik
+        function masukRuang(ruang) {
+            alert("Hore! Kamu memilih Ruang " + ruang + ". Halaman materinya sedang disiapkan Ibu Guru!");
+        }
+    </script>
+</body>
+</html>

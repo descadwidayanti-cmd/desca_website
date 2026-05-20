@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Cerita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header-cerita {
+            text-align: center;
+            color: #5f2c82;
+            margin-bottom: 20px;
+        }
+        .tombol-kembali {
+            background-color: #ff9a9e;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .tombol-kembali:hover {
+            background-color: #ff758c;
+            transform: scale(1.05);
+        }
+        .grid-buku {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 800px;
+        }
+        .kartu-buku {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-top: 6px solid #a1c4fd;
+        }
+        .kartu-buku:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+            border-top-color: #c2e9fb;
+        }
+        .ikon-buku {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="tombol-kembali">⬅ Kembali ke Beranda</a>
+
+    <div class="header-cerita">
+        <h1>📚 Rak Buku Ajaib 📚</h1>
+        <p>Pilih cerita yang ingin kamu baca hari ini!</p>
+    </div>
+
+    <div class="grid-buku">
+        <div class="kartu-buku" onclick="window.location.href='cerita1.html'">
+            <div class="ikon-buku">🦌</div>
+            <h3>Rusa dan Siput</h3>
+            <p>Kisah si rusa sombong dan siput yang cerdik.</p>
+        </div>
+
+        <div class="kartu-buku" onclick="window.location.href='cerita2.html'">
+            <div class="ikon-buku">🦁</div>
+            <h3>Singa dan Tikus</h3>
+            <p>Bagaimana hewan kecil bisa menolong raja hutan?</p>
+        </div>
+
+        <div class="kartu-buku" onclick="window.location.href='cerita3.html'">
+            <div class="ikon-buku">👦</div>
+            <h3>Anak Gembala</h3>
+            <p>Akibat dari suka berbohong kepada orang desa.</p>
+        </div>
+    </div>
+
+</body>
+</html>

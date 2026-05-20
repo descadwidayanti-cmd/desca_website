@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Cerita Digital: Anak Gembala</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Latar Belakang Padang Rumput --- */
+        body {
+            background: linear-gradient(135deg, #74ebd5 0%, #acb6e5 100%);
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 10px; /* Diperkecil agar lebih luas */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Mencegah layar bergeser (scroll) */
+        }
+
+        /* --- Animasi Latar Belakang --- */
+        .ruang-animasi { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .benda-terbang { position: absolute; opacity: 0.6; animation: melayang linear infinite; }
+        
+        @keyframes melayang {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        .ikon1 { left: 5%; bottom: -50px; font-size: 5em; animation-duration: 15s; }
+        .ikon2 { left: 20%; bottom: -100px; font-size: 8em; animation-duration: 20s; animation-delay: 2s; }
+        .ikon3 { left: 80%; bottom: -70px; font-size: 7em; animation-duration: 18s; animation-delay: 5s; }
+        .ikon4 { left: 90%; bottom: -30px; font-size: 4em; animation-duration: 12s; }
+
+        /* --- Kartu Cerita (Diperkecil & Dirapatkan) --- */
+        .story-card {
+            background-color: #ffffff;
+            max-width: 750px;
+            padding: 25px 30px; /* Diperkecil dari 40px */
+            border-radius: 25px; /* Sedikit dirampingkan */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 5px solid #27ae60; /* Hijau Segar */
+            position: relative;
+            z-index: 10;
+            animation: munculPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes munculPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 2.2em; /* Diperkecil dari 3em */
+            margin-bottom: 15px; /* Jarak bawah dikurangi */
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        /* --- Teks Paragraf (Lebih Padat) --- */
+        p {
+            font-size: 1.15em; /* Diperkecil dari 1.4em */
+            line-height: 1.6; /* Kerapatan baris disesuaikan */
+            color: #2d3436;
+            margin-bottom: 12px; /* Jarak antar paragraf dikurangi */
+            font-weight: 400;
+            position: relative;
+            z-index: 15;
+        }
+
+        .word {
+            display: inline-block;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0 2px;
+            border-radius: 5px;
+        }
+        
+        .word:hover {
+            color: #27ae60;
+            background-color: #f1f2f6;
+        }
+
+        .word-pop {
+            animation: loncatKata 0.4s ease-out;
+            color: #e67e22 !important;
+            font-weight: 700;
+        }
+
+        @keyframes loncatKata {
+            0% { transform: scale(1) translateY(0); }
+            40% { transform: scale(1.4) translateY(-8px); } /* Loncatan disesuaikan */
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        /* --- Gambar Pendukung (Proporsional) --- */
+        .illu {
+            position: absolute;
+            font-size: 5em; /* Diperkecil dari 8em */
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 20; 
+            opacity: 1;
+            filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.2)); 
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .illu-gembala {
+            top: -15px; 
+            left: -35px;
+            animation: gembalaGoyang 3s ease-in-out infinite;
+        }
+        
+        .illu-serigala {
+            bottom: 15px;
+            right: -30px;
+            animation: serigalaMengintai 2s ease-in-out infinite alternate;
+        }
+
+        .illu-react {
+            transform: scale(1.4) rotate(20deg) !important;
+        }
+
+        @keyframes gembalaGoyang {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg) scale(1.05); } 
+        }
+
+        @keyframes serigalaMengintai {
+            from { transform: translateX(0) scaleX(1); }
+            to { transform: translateX(10px) scaleX(1.1); } /* Disesuaikan agar tidak terlalu jauh */
+        }
+
+        /* --- Tombol Kembali (Diperkecil & Ditarik ke Atas) --- */
+        .back-button {
+            display: block;
+            background-color: #27ae60;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px; /* Padding dikurangi */
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1em; /* Font dikecilkan sedikit */
+            text-align: center;
+            margin-top: 20px; /* Ditarik lebih dekat ke teks */
+            max-width: 140px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.4);
+            transition: 0.3s;
+            position: relative;
+            z-index: 20;
+        }
+
+        .back-button:hover {
+            background-color: #219150;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ruang-animasi">
+        <div class="benda-terbang ikon1">☁️</div>
+        <div class="benda-terbang ikon2">🐑</div>
+        <div class="benda-terbang ikon3">✨</div>
+        <div class="benda-terbang ikon4">🌳</div>
+    </div>
+
+    <div class="story-card">
+        
+        <div class="illu illu-gembala" onclick="reactIllu(this)">👦</div>
+        <div class="illu illu-serigala" onclick="reactIllu(this)">🐺</div>
+
+        <h1>Anak Gembala</h1>
+
+        <p id="p1">Ada seorang anak gembala yang suka berbohong. Suatu hari ia berteriak, "Tolong! Ada serigala!" Orang-orang desa berlari menolongnya, namun anak itu hanya tertawa karena ia berbohong.</p>
+        
+        <p id="p2">Keesokan harinya, ia melakukan hal yang sama dan warga desa kembali tertipu. Mereka sangat marah kepada anak gembala itu karena telah dipermainkan.</p>
+        
+        <p id="p3">Hingga suatu hari, serigala sungguhan datang menyerang dombanya. Anak itu berteriak minta tolong sekuat tenaga, tetapi kali ini tidak ada warga desa yang datang karena mereka mengira itu hanya kebohongan lagi.</p>
+        
+        <a href="membaca.html" class="back-button">⬅ Kembali</a>
+    </div>
+
+    <script>
+        function buatTeksInteraktif(idElemen) {
+            const p = document.getElementById(idElemen);
+            const teksAsli = p.innerText;
+            const kumpulanKata = teksAsli.split(' '); 
+
+            p.innerText = '';
+
+            kumpulanKata.forEach(kata => {
+                const spanKata = document.createElement('span');
+                spanKata.classList.add('word');
+                spanKata.innerText = kata + ' '; 
+                
+                spanKata.addEventListener('click', function() {
+                    this.classList.add('word-pop');
+                    setTimeout(() => {
+                        this.classList.remove('word-pop');
+                    }, 400);
+                });
+
+                p.appendChild(spanKata);
+            });
+        }
+
+        buatTeksInteraktif('p1');
+        buatTeksInteraktif('p2');
+        buatTeksInteraktif('p3');
+
+        function reactIllu(elemen) {
+            elemen.classList.add('illu-react');
+            setTimeout(() => {
+                elemen.classList.remove('illu-react');
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>

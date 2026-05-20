@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Berhitung - Penjumlahan & Pengurangan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Latar Belakang Biru Bersih --- */
+        body {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; 
+        }
+
+        /* --- Animasi Latar Belakang --- */
+        .ruang-animasi { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .benda-terbang { position: absolute; opacity: 0.3; animation: melayang linear infinite; font-weight: bold; color: rgba(255, 255, 255, 0.7); }
+        @keyframes melayang {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+        .ikon1 { left: 10%; bottom: -50px; font-size: 3em; animation-duration: 16s; }
+        .ikon2 { left: 25%; bottom: -100px; font-size: 5em; animation-duration: 22s; animation-delay: 2s; }
+        .ikon3 { left: 75%; bottom: -70px; font-size: 4em; animation-duration: 19s; animation-delay: 5s; }
+        .ikon4 { left: 85%; bottom: -30px; font-size: 3em; animation-duration: 14s; }
+
+        /* --- Kartu Game Ramping --- */
+        .game-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 800px;
+            padding: 25px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 5px solid #ff9f43;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            animation: munculPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes munculPop {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- Status Bar --- */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            background-color: #f8fafc;
+            padding: 8px 20px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #2f3542;
+            border: 2px dashed #ff9f43;
+        }
+        .highlight-level { color: #ff4757; }
+        .highlight-skor { color: #2ed573; }
+
+        h1 { color: #2e86de; font-size: 2.2em; margin: 0 0 5px 0; font-weight: 900; }
+        p { font-size: 1.15em; color: #576574; margin-bottom: 15px; font-weight: 600; }
+
+        /* --- ANIMASI TEKS MELONCAT --- */
+        .word {
+            display: inline-block; cursor: pointer; transition: color 0.2s;
+            padding: 0 3px; border-radius: 5px; position: relative; z-index: 20;
+        }
+        .word:hover { color: #ff9f43; background-color: #fff3e0; }
+        .word-pop { animation: loncatKata 0.4s ease-out; color: #d35400 !important; font-weight: 700; }
+        @keyframes loncatKata { 0% { transform: scale(1) translateY(0); } 40% { transform: scale(1.5) translateY(-10px); } 100% { transform: scale(1) translateY(0); } }
+
+        /* --- Area Kotak Buah --- */
+        #area-buah {
+            font-size: 3em; 
+            line-height: 1.2;
+            min-height: 130px; 
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: center;
+            gap: 12px;
+            background-color: #f8fafc;
+            border-radius: 20px;
+            padding: 15px;
+        }
+
+        .simbol-operasi { font-size: 1.1em; color: #ff4757; font-weight: 900; margin: 0 15px; animation: munculPop 0.5s forwards; }
+
+        /* Ikon Buah Bisa Meloncat */
+        .buah-item {
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.2s;
+            animation: buahMasuk 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .buah-item:hover { transform: scale(1.1); }
+        .buah-react { transform: scale(1.5) translateY(-10px) rotate(15deg) !important; }
+        @keyframes buahMasuk { 0% { transform: scale(0) rotate(-20deg); } 100% { transform: scale(1) rotate(0deg); } }
+
+        /* --- Area Tombol Pilihan Jawaban --- */
+        #area-opsi { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
+        .btn-jawaban {
+            background-color: #ff9f43; color: white; border: none; border-radius: 15px;
+            font-size: 1.8em; font-weight: 900; width: 75px; height: 75px; cursor: pointer;
+            box-shadow: 0 6px 0 #d35400; transition: all 0.2s; font-family: 'Quicksand', sans-serif;
+        }
+        .btn-jawaban:active { transform: translateY(6px); box-shadow: 0 0 0 #d35400; }
+        .goyang-salah { animation: salahGoyang 0.4s ease-in-out; background-color: #e74c3c !important; box-shadow: 0 6px 0 #c0392b !important; }
+        @keyframes salahGoyang { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+        /* --- Area Pesan & Tombol --- */
+        #pesan-hasil { font-size: 1.5em; font-weight: 800; min-height: 35px; margin-bottom: 15px; }
+        .teks-benar { color: #2ecc71; animation: munculPop 0.5s; }
+        .teks-salah { color: #e74c3c; animation: munculPop 0.3s; }
+
+        .back-button {
+            display: inline-block; background-color: #2e86de; color: white; text-decoration: none;
+            padding: 10px 25px; border-radius: 15px; font-weight: bold; font-size: 1em;
+            box-shadow: 0 4px 10px rgba(46, 134, 222, 0.4); transition: 0.3s;
+        }
+        .back-button:hover { background-color: #0abde3; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div class="ruang-animasi">
+        <div class="benda-terbang ikon1">1️⃣</div>
+        <div class="benda-terbang ikon2">➕</div>
+        <div class="benda-terbang ikon3">3️⃣</div>
+        <div class="benda-terbang ikon4">➖</div>
+    </div>
+
+    <div class="game-card">
+        <div class="status-bar">
+            <div>Tingkat: <span id="info-level" class="highlight-level">1 (Pemula)</span></div>
+            <div>Skor Bintang: <span id="info-skor" class="highlight-skor">⭐ 0</span></div>
+        </div>
+
+        <h1>🧮 Ayo Berhitung! 🧮</h1>
+        
+        <p id="teks-instruksi">Yuk selesaikan tantangan berhitung ini!</p>
+        
+        <div id="area-buah"></div>
+        <div id="pesan-hasil"></div>
+        <div id="area-opsi"></div>
+
+        <a href="index.html" class="back-button">⬅ Kembali ke Beranda</a>
+    </div>
+
+    <script>
+        let jawabanBenar = 0;
+        let skor = 0;
+        
+        const daftarBuah = ['🍎', '🍊', '🍓', '🍌', '🍇', '🍉', '🍍', '🥭'];
+        let buahRondeSebelumnya = [];
+
+        // =========================================================
+        // FITUR BARU: GENERATOR EFEK SUARA (TANPA DOWNLOAD FILE MP3)
+        // =========================================================
+        // Membuat otak pemutar suara (Web Audio API)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function mainkanSuara(jenis) {
+            // Mencegah browser memblokir suara saat awal halaman dimuat
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (jenis === 'benar') {
+                // Bunyi "Ting!" (Ceria/Centang)
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // Nada dasar
+                oscillator.frequency.exponentialRampToValueAtTime(1760, audioCtx.currentTime + 0.1); // Melengking ceria
+                gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.5);
+            } 
+            else if (jenis === 'salah') {
+                // Bunyi "Tetot!" (Buzzer Salah)
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(150, audioCtx.currentTime); // Nada rendah
+                oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.3); // Semakin berat
+                gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            }
+            else if (jenis === 'pop') {
+                // Bunyi klik lembut saat mengklik teks/buah
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime); // Suara pelan
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+        // =========================================================
+
+        function acakArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function buatTeksInteraktif(idElemen) {
+            const p = document.getElementById(idElemen);
+            const teksAsli = p.innerText;
+            const kumpulanKata = teksAsli.split(' '); 
+            p.innerText = '';
+
+            kumpulanKata.forEach(kata => {
+                const spanKata = document.createElement('span');
+                spanKata.classList.add('word');
+                spanKata.innerText = kata + ' '; 
+                spanKata.onclick = function() {
+                    this.classList.add('word-pop');
+                    mainkanSuara('pop'); // Mainkan suara saat kata diklik
+                    setTimeout(() => { this.classList.remove('word-pop'); }, 400);
+                };
+                p.appendChild(spanKata);
+            });
+        }
+
+        function cetakKelompokBuah(jumlah, ikon, tempat, delayAwal) {
+            for (let i = 0; i < jumlah; i++) {
+                let buah = document.createElement('span');
+                buah.innerText = ikon;
+                buah.classList.add('buah-item');
+                buah.style.animationDelay = (delayAwal + (i * 0.05)) + 's';
+                
+                buah.onclick = function() {
+                    this.classList.add('buah-react');
+                    mainkanSuara('pop'); // Mainkan suara pop saat buah diklik
+                    setTimeout(() => { this.classList.remove('buah-react'); }, 300);
+                };
+                
+                tempat.appendChild(buah);
+            }
+        }
+
+        function mulaiPermainan() {
+            document.getElementById('pesan-hasil').innerHTML = '';
+            document.getElementById('pesan-hasil').className = '';
+
+            let jumlahA = 0;
+            let jumlahB = 0;
+            let levelNama = "";
+            let teksBaru = "";
+            let jenisOperasi = 'tambah';
+
+            if (skor === 0) {
+                levelNama = "1 (Pemula) - Penjumlahan";
+                teksBaru = "Yuk hitung gabungan buah yang sedikit ini!";
+                jenisOperasi = 'tambah';
+                let targetTotal = Math.floor(Math.random() * 4) + 2; 
+                jumlahA = Math.floor(Math.random() * (targetTotal - 1)) + 1;
+                jumlahB = targetTotal - jumlahA;
+            } else if (skor === 1) {
+                levelNama = "1 (Pemula) - Pengurangan";
+                teksBaru = "Berapa sisa buah setelah dikurangi?";
+                jenisOperasi = 'kurang';
+                jumlahA = Math.floor(Math.random() * 3) + 3; 
+                jumlahB = Math.floor(Math.random() * (jumlahA - 1)) + 1;
+            } else if (skor === 2) {
+                levelNama = "2 (Menengah) - Penjumlahan";
+                teksBaru = "Wah buahnya bertambah! Ayo dijumlahkan.";
+                jenisOperasi = 'tambah';
+                let targetTotal = Math.floor(Math.random() * 3) + 6; 
+                jumlahA = Math.floor(Math.random() * (targetTotal - 1)) + 1;
+                jumlahB = targetTotal - jumlahA;
+            } else if (skor === 3) {
+                levelNama = "2 (Menengah) - Pengurangan";
+                teksBaru = "Ayo hitung sisa buah di bawah ini!";
+                jenisOperasi = 'kurang';
+                jumlahA = Math.floor(Math.random() * 3) + 6; 
+                let targetSisa = Math.floor(Math.random() * 3) + 3; 
+                jumlahB = jumlahA - targetSisa;
+            } else if (skor === 4) {
+                levelNama = "3 (Mahir) - Penjumlahan";
+                teksBaru = "Luar biasa! Selesaikan penjumlahan tertinggi ini.";
+                jenisOperasi = 'tambah';
+                let targetTotal = Math.random() < 0.5 ? 9 : 10; 
+                jumlahA = Math.floor(Math.random() * (targetTotal - 1)) + 1;
+                jumlahB = targetTotal - jumlahA;
+            } else {
+                levelNama = "3 (Mahir) - Pengurangan";
+                teksBaru = "Tantangan tertinggi! Hitung sisa buahnya dengan teliti.";
+                jenisOperasi = 'kurang';
+                jumlahA = Math.random() < 0.5 ? 9 : 10; 
+                let targetSisa = Math.floor(Math.random() * 4) + 4; 
+                jumlahB = jumlahA - targetSisa;
+            }
+
+            if (jenisOperasi === 'tambah') {
+                jawabanBenar = jumlahA + jumlahB;
+            } else {
+                jawabanBenar = jumlahA - jumlahB;
+            }
+
+            document.getElementById('info-level').innerText = levelNama;
+            let pInstruksi = document.getElementById('teks-instruksi');
+            pInstruksi.innerText = teksBaru;
+            buatTeksInteraktif('teks-instruksi'); 
+
+            let tempatBuah = document.getElementById('area-buah');
+            tempatBuah.innerHTML = ''; 
+
+            let buahTersedia = daftarBuah.filter(buah => !buahRondeSebelumnya.includes(buah));
+            let buahA = buahTersedia[Math.floor(Math.random() * buahTersedia.length)];
+            let buahB = buahA;
+
+            if (jenisOperasi === 'tambah') {
+                let buahTersediaB = buahTersedia.filter(buah => buah !== buahA);
+                buahB = buahTersediaB[Math.floor(Math.random() * buahTersediaB.length)];
+                buahRondeSebelumnya = [buahA, buahB];
+
+                cetakKelompokBuah(jumlahA, buahA, tempatBuah, 0);
+
+                let simbol = document.createElement('span');
+                simbol.innerText = '➕';
+                simbol.classList.add('simbol-operasi');
+                simbol.style.animationDelay = (jumlahA * 0.05) + 's';
+                tempatBuah.appendChild(simbol);
+
+                cetakKelompokBuah(jumlahB, buahB, tempatBuah, (jumlahA * 0.05) + 0.1);
+            } else {
+                buahRondeSebelumnya = [buahA];
+
+                cetakKelompokBuah(jumlahA, buahA, tempatBuah, 0);
+
+                let simbol = document.createElement('span');
+                simbol.innerText = '➖';
+                simbol.classList.add('simbol-operasi');
+                simbol.style.animationDelay = (jumlahA * 0.05) + 's';
+                tempatBuah.appendChild(simbol);
+
+                cetakKelompokBuah(jumlahB, buahA, tempatBuah, (jumlahA * 0.05) + 0.1);
+            }
+
+            let pilihanJawaban = [jawabanBenar];
+            while (pilihanJawaban.length < 3) {
+                let jawabanSalah = Math.floor(Math.random() * 10) + 1; 
+                if (!pilihanJawaban.includes(jawabanSalah)) {
+                    pilihanJawaban.push(jawabanSalah);
+                }
+            }
+
+            pilihanJawaban = acakArray(pilihanJawaban);
+            let tempatOpsi = document.getElementById('area-opsi');
+            tempatOpsi.innerHTML = ''; 
+            
+            pilihanJawaban.forEach(angka => {
+                let tombol = document.createElement('button');
+                tombol.innerText = angka;
+                tombol.classList.add('btn-jawaban');
+                tombol.onclick = function() { cekJawaban(angka, this); };
+                tempatOpsi.appendChild(tombol);
+            });
+        }
+
+        function cekJawaban(tebakan, tombol) {
+            let pesan = document.getElementById('pesan-hasil');
+            
+            if (tebakan === jawabanBenar) {
+                skor++; 
+                document.getElementById('info-skor').innerText = '⭐ ' + skor;
+                pesan.innerText = '🎉 Hebat! Jawabanmu Tepat Sekali! 🎉';
+                pesan.className = 'teks-benar';
+                
+                // Mainkan suara "Ting!" yang ceria
+                mainkanSuara('benar');
+                
+                let semuaTombol = document.querySelectorAll('.btn-jawaban');
+                semuaTombol.forEach(btn => btn.disabled = true);
+
+                setTimeout(mulaiPermainan, 2000); 
+            } else {
+                pesan.innerText = '🤔 Ups, mari dihitung ulang pelan-pelan!';
+                pesan.className = 'teks-salah';
+                
+                // Mainkan suara "Tetot!" (buzzer)
+                mainkanSuara('salah');
+                
+                tombol.classList.add('goyang-salah');
+                setTimeout(() => { tombol.classList.remove('goyang-salah'); }, 400);
+            }
+        }
+
+        window.onload = mulaiPermainan;
+    </script>
+</body>
+</html>

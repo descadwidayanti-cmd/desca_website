@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Cerita Digital: Rusa dan Siput</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Latar Belakang Segar (Tema Hutan) --- */
+        body {
+            background: linear-gradient(135deg, #dff9fb 0%, #badc58 100%);
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 10px; /* Diperkecil dari 20px */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Mencegah layar bergeser (scroll) */
+        }
+
+        /* --- Animasi Latar Belakang --- */
+        .ruang-animasi { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .benda-terbang { position: absolute; opacity: 0.6; animation: melayang linear infinite; }
+        
+        @keyframes melayang {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        .ikon1 { left: 5%; bottom: -50px; font-size: 5em; animation-duration: 15s; }
+        .ikon2 { left: 20%; bottom: -100px; font-size: 8em; animation-duration: 20s; animation-delay: 2s; }
+        .ikon3 { left: 80%; bottom: -70px; font-size: 7em; animation-duration: 18s; animation-delay: 5s; }
+        .ikon4 { left: 90%; bottom: -30px; font-size: 4em; animation-duration: 12s; }
+
+        /* --- Kartu Cerita (Diperkecil & Dirapatkan) --- */
+        .story-card {
+            background-color: #ffffff;
+            max-width: 750px;
+            padding: 25px 30px; /* Diperkecil dari 40px */
+            border-radius: 25px; /* Sedikit dirampingkan */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 5px solid #6ab04c;
+            position: relative;
+            z-index: 10;
+            animation: munculPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes munculPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: #487eb0;
+            text-align: center;
+            font-size: 2.2em; /* Diperkecil dari 3em */
+            margin-bottom: 15px; /* Jarak bawah dikurangi */
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        /* --- Teks Paragraf (Lebih Padat) --- */
+        p {
+            font-size: 1.15em; /* Diperkecil dari 1.4em */
+            line-height: 1.6; /* Kerapatan baris disesuaikan */
+            color: #2d3436;
+            margin-bottom: 12px; /* Jarak antar paragraf dikurangi */
+            font-weight: 400;
+            position: relative;
+            z-index: 15;
+        }
+
+        .word {
+            display: inline-block;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0 2px;
+            border-radius: 5px;
+        }
+        
+        .word:hover { color: #6ab04c; background-color: #f1f2f6; }
+        .word-pop { animation: loncatKata 0.4s ease-out; color: #f0932b !important; font-weight: 700; }
+
+        @keyframes loncatKata {
+            0% { transform: scale(1) translateY(0); }
+            40% { transform: scale(1.4) translateY(-8px); } /* Loncatan disesuaikan dengan ukuran font baru */
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        /* --- Gambar Pendukung (Kini Lebih Proporsional) --- */
+        .illu {
+            position: absolute;
+            font-size: 5em; /* Diperkecil dari 8em */
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 20; 
+            opacity: 1;
+            filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.2)); 
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .illu-rusa {
+            top: -15px; 
+            left: -35px;
+            animation: rusaNapas 3s ease-in-out infinite;
+        }
+        
+        .illu-siput {
+            bottom: 15px;
+            right: -30px;
+            animation: siputJalan 4s ease-in-out infinite alternate;
+        }
+
+        .illu-react { transform: scale(1.4) rotate(20deg) !important; }
+
+        @keyframes rusaNapas { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes siputJalan { from { transform: translateX(0) rotate(-5deg); } to { transform: translateX(10px) rotate(5deg); } }
+
+        /* --- Tombol Kembali (Diperkecil & Ditarik ke Atas) --- */
+        .back-button {
+            display: block;
+            background-color: #6ab04c;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px; /* Padding dikurangi */
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1em; /* Font dikecilkan sedikit */
+            text-align: center;
+            margin-top: 20px; /* Ditarik lebih dekat ke teks */
+            max-width: 140px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 10px rgba(106, 176, 76, 0.4);
+            transition: 0.3s;
+            position: relative;
+            z-index: 20;
+        }
+
+        .back-button:hover {
+            background-color: #44bd32;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ruang-animasi">
+        <div class="benda-terbang ikon1">🍃</div>
+        <div class="benda-terbang ikon2">✨</div>
+        <div class="benda-terbang ikon3">🌼</div>
+        <div class="benda-terbang ikon4">🍃</div>
+    </div>
+
+    <div class="story-card">
+        
+        <div class="illu illu-rusa" onclick="reactIllu(this)">🦌</div>
+        <div class="illu illu-siput" onclick="reactIllu(this)">🐌</div>
+
+        <h1>Rusa dan Siput</h1>
+
+        <p id="p1">Pada zaman dahulu, ada seekor rusa yang sangat sombong karena bisa berlari dengan sangat cepat. Suatu hari, ia menantang seekor siput untuk lomba lari.</p>
+        
+        <p id="p2">Siput yang cerdik menerima tantangan itu. Ia meminta bantuan teman-teman siput lainnya untuk berbaris di sepanjang jalur. Saat lomba dimulai, rusa berlari sangat cepat. Namun setiap kali rusa memanggil siput, selalu ada siput di depannya yang menjawab!</p>
+        
+        <p id="p3">Akhirnya, rusa kelelahan dan menyerah. Ia menyadari bahwa kesombongan tidak akan membawa kebaikan.</p>
+        
+        <a href="membaca.html" class="back-button">⬅ Kembali</a>
+    </div>
+
+    <script>
+        function buatTeksInteraktif(idElemen) {
+            const p = document.getElementById(idElemen);
+            const teksAsli = p.innerText;
+            const kumpulanKata = teksAsli.split(' '); 
+
+            p.innerText = '';
+
+            kumpulanKata.forEach(kata => {
+                const spanKata = document.createElement('span');
+                spanKata.classList.add('word');
+                spanKata.innerText = kata + ' '; 
+                
+                spanKata.addEventListener('click', function() {
+                    this.classList.add('word-pop');
+                    setTimeout(() => {
+                        this.classList.remove('word-pop');
+                    }, 400);
+                });
+
+                p.appendChild(spanKata);
+            });
+        }
+
+        buatTeksInteraktif('p1');
+        buatTeksInteraktif('p2');
+        buatTeksInteraktif('p3');
+
+        function reactIllu(elemen) {
+            elemen.classList.add('illu-react');
+            setTimeout(() => {
+                elemen.classList.remove('illu-react');
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
